@@ -19,6 +19,11 @@ export interface Certification {
 
 export const highlights: Highlight[] = [
   {
+    title: "UNDP AI for Public Good (AI4PG) Programme",
+    detail: "Lemonade Systems was selected for the programme, building an AI-powered CDF dashboard.",
+    // TODO: add the year of selection.
+  },
+  {
     title: "World Bank Group Youth Summit Delegate",
     detail: "Selected under the theme “Designing Jobs for the Digital Age”.",
     year: "2026",
@@ -45,6 +50,7 @@ export const highlights: Highlight[] = [
   },
   {
     title: "FIRST Global Robotics Competition",
+    // TODO: add the year (year: "...").
     detail: "Led a cross-functional team that designed and built a pollutant-removing robot, showcased in Dubai.",
   },
   {
@@ -79,7 +85,9 @@ export const certifications: Certification[] = [
   { name: "Finance & Quantitative Modeling for Analysts", issuer: "University of Pennsylvania", date: "Jan 2026" },
   { name: "Data Privacy & Protection Standards", issuer: "Dr. Pawel Mielniczek", date: "Dec 2025" },
   { name: "Script Programming Tutor", issuer: "ElevatEd", date: "Nov 2025" },
+  // TODO: add the completion date (date: "...").
   { name: "Data Science: Python and SQL", issuer: "IBM" },
+  // TODO: add the completion date (date: "...").
   { name: "Programming with JavaScript", issuer: "Meta" },
 ];
 

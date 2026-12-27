@@ -1,9 +1,7 @@
 ---
-import Marquee from "@/components/Marquee.astro";
+import { Image } from "astro:assets";
 import Section from "@/components/Section.astro";
 import { experiences } from "@/data/experiences";
-
-const items = experiences.map((e) => ({ name: e.company, image: e.logo, href: e.website }));
 ---
 
 <Section id="companies" aria-labelledby="companies-heading">
@@ -11,7 +9,20 @@ const items = experiences.map((e) => ({ name: e.company, image: e.logo, href: e.
   <h2 id="companies-heading" class="section-head text-center">
     Experience
   </h2>
-  <div class="mt-8">
-    <Marquee items={items} duration={25} />
-  </div>
+  <!-- A static row: each organisation's logo appears once. -->
+  <ul class="mt-8 flex list-none flex-wrap items-center justify-center gap-8">
+    {experiences.map((e) => (
+      <li class="size-20 md:size-28">
+        <a href={e.website} target="_blank" rel="noopener noreferrer" title={e.company}>
+          <Image
+            src={e.logo}
+            alt={e.company}
+            width={128}
+            height={128}
+            class="size-full object-contain grayscale transition duration-300 hover:grayscale-0"
+          />
+        </a>
+      </li>
+    ))}
+  </ul>
 </Section>

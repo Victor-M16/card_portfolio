@@ -12,7 +12,7 @@ This post is about the thing that pushed me to take that question seriously.
 
 ## A service that was slower than it should have been
 
-At my day job I built an image-processing service that runs OCR and barcode scanning on every request. Locally it was fast. In production it was noticeably slower, and my first instinct was the usual one: blame the code, then the network.
+At my day job I overhauled an image-processing service that runs OCR and barcode scanning on every request. Locally it was fast. In production it was noticeably slower, and my first instinct was the usual one: blame the code, then the network.
 
 Neither was the problem. When I finally measured properly, two things stood out.
 
