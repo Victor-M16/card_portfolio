@@ -21,7 +21,7 @@ export const highlights: Highlight[] = [
   {
     title: "UNDP AI for Public Good (AI4PG) Programme",
     detail: "Lemonade Systems was selected for the programme, building an AI-powered CDF dashboard.",
-    // TODO: add the year of selection.
+    year: "2026",
   },
   {
     title: "World Bank Group Youth Summit Delegate",
@@ -50,7 +50,7 @@ export const highlights: Highlight[] = [
   },
   {
     title: "FIRST Global Robotics Competition",
-    // TODO: add the year (year: "...").
+    year: "2019",
     detail: "Led a cross-functional team that designed and built a pollutant-removing robot, showcased in Dubai.",
   },
   {
