@@ -19,6 +19,11 @@ export interface Certification {
 
 export const highlights: Highlight[] = [
   {
+    title: "UNDP AI for Public Good (AI4PG) Programme",
+    detail: "Lemonade Systems was selected for the programme, building an AI-powered CDF dashboard.",
+    // TODO: add the year of selection.
+  },
+  {
     title: "World Bank Group Youth Summit Delegate",
     detail: "Selected under the theme “Designing Jobs for the Digital Age”.",
     year: "2026",
@@ -45,6 +50,7 @@ export const highlights: Highlight[] = [
   },
   {
     title: "FIRST Global Robotics Competition",
+    // TODO: add the year (year: "...").
     detail: "Led a cross-functional team that designed and built a pollutant-removing robot, showcased in Dubai.",
   },
   {
@@ -83,4 +89,32 @@ export const certifications: Certification[] = [
   { name: "Programming with JavaScript", issuer: "Meta" },
 ];
 
-export const interests = ["Efficient inference", "Machine learning systems", "Sparse computation", "Edge AI"];
+export interface ResearchInterest {
+  title: string;
+  summary: string;
+  /** Related blog post, if there is one. */
+  post?: { href: string; label: string };
+}
+
+export const researchInterests: ResearchInterest[] = [
+  {
+    title: "CPU-native transformer inference",
+    summary: "Designing inference around the CPU's caches and memory, not shrinking a GPU-shaped model to fit.",
+    post: { href: "/blog/the-core-you-dont-share/", label: "The core you don't share is the core that works" },
+  },
+  {
+    title: "Efficient models for low-resource hardware and languages",
+    summary: "Making speech and language models useful in Chichewa, on hardware people in Malawi already own.",
+    post: { href: "/blog/lucy-picked-up-the-phone/", label: "Lucy picked up the phone" },
+  },
+  {
+    title: "ML systems and edge AI",
+    summary: "Shaping tasks so models run fast and locally, close to where decisions are made.",
+    post: { href: "/blog/jevos-the-model-that-never-speaks/", label: "The model that never speaks" },
+  },
+  {
+    title: "AI governance in African financial services",
+    summary: "How banks in the region can adopt AI responsibly, under data protection and regulatory constraints.",
+    // TODO: link a post here once one is written.
+  },
+];

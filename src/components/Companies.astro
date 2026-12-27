@@ -1,9 +1,15 @@
 ---
-import Marquee from "@/components/Marquee.astro";
+import { Image } from "astro:assets";
 import Section from "@/components/Section.astro";
 import { experiences } from "@/data/experiences";
 
-const items = experiences.map((e) => ({ name: e.company, image: e.logo, href: e.website }));
+/** "Feb 2025 – Aug 2025" and "Mar 2026 – Present" across roles → "Feb 2025 – Present". */
+function span(dates: string[]): string {
+  const parts = dates.map((d) => d.split(" – "));
+  const start = parts.at(-1)?.[0] ?? "";
+  const end = parts[0]?.[1] ?? parts[0]?.[0] ?? "";
+  return start === end || !end ? start : `${start} – ${end}`;
+}
 ---
 
 <Section id="companies" aria-labelledby="companies-heading">
@@ -11,7 +17,30 @@ const items = experiences.map((e) => ({ name: e.company, image: e.logo, href: e.
   <h2 id="companies-heading" class="section-head text-center">
     Experience
   </h2>
-  <div class="mt-8">
-    <Marquee items={items} duration={25} />
-  </div>
+  <p class="text-secondary mx-auto mt-4 max-w-2xl text-center">
+    The organisations, teams and competitions I have worked with since 2023. Details for each are in the timeline below.
+  </p>
+  <ul class="mt-10 grid list-none grid-cols-2 gap-8 sm:grid-cols-3 lg:grid-cols-6">
+    {experiences.map((e) => (
+      <li>
+        <a
+          href={e.website}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group flex flex-col items-center text-center"
+        >
+          <Image
+            src={e.logo}
+            alt=""
+            width={128}
+            height={128}
+            class="size-20 object-contain grayscale transition duration-300 group-hover:grayscale-0 md:size-24"
+          />
+          <span class="mt-3 text-sm font-semibold text-fg">{e.shortName}</span>
+          <span class="text-secondary text-xs">{e.roles[0]?.title.split(" – ")[0]}</span>
+          <span class="text-secondary text-xs">{span(e.roles.map((r) => r.date))}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
 </Section>

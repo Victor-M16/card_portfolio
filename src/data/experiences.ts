@@ -14,6 +14,8 @@ export interface Role {
 
 export interface Experience {
   company: string;
+  /** Short name shown under the logo in the "Great people" row. */
+  shortName: string;
   logo: ImageMetadata;
   logoBg: string;
   website: string;
@@ -25,6 +27,7 @@ export interface Experience {
 export const experiences: Experience[] = [
   {
     company: "FMBcapital Holdings Plc / First Capital Bank Malawi",
+    shortName: "First Capital Bank",
     logo: fcb,
     logoBg: "#ffffff",
     website: "https://www.firstcapitalbank.co.mw/",
@@ -34,9 +37,12 @@ export const experiences: Experience[] = [
         date: "Mar 2026 – Present",
         points: [
           "Acting AI Systems Engineer for the department: evaluating AI use cases for the bank and leading model and architecture decisions, beyond the formal Graduate Trainee scope.",
+          "Serving open-weight LLMs on the bank's own GPU infrastructure for planned AI agents and internal users, with retrieval-augmented generation (RAG).",
+          "Building the conversational business intelligence layer for a corporate banking client-intelligence platform.",
           "Developed a self-hosted, LLM-driven pipeline that generates standardised credit committee summaries from raw credit report data, cutting manual preparation time for committee review.",
-          "Built an internal ID-validation API (OCR and barcode scanning for national IDs and driving licences across Malawi, Zimbabwe and Botswana) and a liveness test, the digital infrastructure behind automated customer self-onboarding across the Group.",
-          "Engineering automated quality assurance pipelines with Playwright and Schemathesis for digital onboarding platforms, including API contract validation for reliability and security.",
+          "Built an internal ID-validation API and a liveness test, and overhauled its OCR and barcode scanning for national IDs and driving licences across Malawi, Zimbabwe and Botswana: the digital infrastructure behind automated customer self-onboarding across the Group.",
+          "Self-onboarding has opened over 25,000 accounts in Malawi since its April 2026 launch.",
+          "Engineering automated quality assurance pipelines for digital onboarding platforms, including end-to-end and API contract testing for reliability and security.",
           "Advising on an updated Data Governance Policy that standardises business intelligence practices across the Group (Malawi, Zimbabwe, Zambia, Botswana and Mozambique).",
         ],
       },
@@ -63,6 +69,7 @@ export const experiences: Experience[] = [
   },
   {
     company: "Lemonade Systems",
+    shortName: "Lemonade Systems",
     logo: lemonade,
     logoBg: "#000000",
     website: "https://lemonade-systems.netlify.app/",
@@ -81,6 +88,7 @@ export const experiences: Experience[] = [
   },
   {
     company: "MUBAS Final Year Project – Smart Pharmacist System",
+    shortName: "MUBAS",
     logo: mubas,
     logoBg: "#ffffff",
     website: "https://www.mubas.ac.mw/",
@@ -98,6 +106,7 @@ export const experiences: Experience[] = [
   },
   {
     company: "Team Sixth Sense – SIPS",
+    shortName: "NxtGen Labs",
     logo: nextgen,
     logoBg: "#ffffff",
     website: "https://nxtgenlabs.mw/",
@@ -116,6 +125,7 @@ export const experiences: Experience[] = [
   },
   {
     company: "Electricity Supply Corporation of Malawi (ESCOM)",
+    shortName: "ESCOM",
     logo: escom,
     logoBg: "#ffffff",
     website: "https://www.escom.mw/",
@@ -134,6 +144,7 @@ export const experiences: Experience[] = [
   },
   {
     company: "Rydberg Starck Limited",
+    shortName: "Rydberg Starck",
     logo: rydberg,
     logoBg: "#ffffff",
     website: "https://rydbergstarck.com/",

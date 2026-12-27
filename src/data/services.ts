@@ -10,8 +10,8 @@ export interface Service {
 }
 
 export const services: Service[] = [
-  { title: "AI Specialist", icon: web },
-  { title: "Circuit Analysis and Design", icon: backend },
-  { title: "Systems Architect", icon: creator },
-  { title: "IoT Engineer", icon: mobile },
+  { title: "AI Systems Engineering", icon: web },
+  { title: "Efficient CPU Inference", icon: backend },
+  { title: "Systems Architecture", icon: creator },
+  { title: "Circuits and IoT", icon: mobile },
 ];
