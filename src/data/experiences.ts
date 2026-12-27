@@ -41,7 +41,7 @@ export const experiences: Experience[] = [
           "Building the conversational business intelligence layer for a corporate banking client-intelligence platform.",
           "Developed a self-hosted, LLM-driven pipeline that generates standardised credit committee summaries from raw credit report data, cutting manual preparation time for committee review.",
           "Built an internal ID-validation API and a liveness test, and overhauled its OCR and barcode scanning for national IDs and driving licences across Malawi, Zimbabwe and Botswana: the digital infrastructure behind automated customer self-onboarding across the Group.",
-          "Self-onboarding opened over 20,000 accounts within about six months of its April 2026 launch.",
+          "Self-onboarding has opened over 25,000 accounts in Malawi since its April 2026 launch.",
           "Engineering automated quality assurance pipelines for digital onboarding platforms, including end-to-end and API contract testing for reliability and security.",
           "Advising on an updated Data Governance Policy that standardises business intelligence practices across the Group (Malawi, Zimbabwe, Zambia, Botswana and Mozambique).",
         ],
