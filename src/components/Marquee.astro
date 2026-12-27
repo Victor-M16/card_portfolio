@@ -15,8 +15,7 @@ interface Props {
 }
 
 const { items, duration = 30 } = Astro.props;
-const imageClass =
-  "size-full object-contain grayscale transition duration-300 ease-in-out hover:grayscale-0 focus-visible:grayscale-0";
+const imageClass = "logo-mono size-full object-contain";
 ---
 
 <div
@@ -28,7 +27,7 @@ const imageClass =
       // Rendered twice so the -50% slide loops seamlessly; the copy is hidden from assistive tech.
       [false, true].map((isCopy) =>
         items.map((item) => (
-          <li class="mx-6 size-20 shrink-0 md:size-28 lg:size-32" aria-hidden={isCopy ? "true" : undefined}>
+          <li class="mx-5 flex w-20 shrink-0 flex-col items-center md:w-28" aria-hidden={isCopy ? "true" : undefined}>
             {item.href ? (
               <a
                 href={item.href}
@@ -36,11 +35,20 @@ const imageClass =
                 rel="noopener noreferrer"
                 title={item.name}
                 tabindex={isCopy ? -1 : undefined}
+                class="logo-hover flex flex-col items-center"
               >
-                <Image src={item.image} alt={item.name} width={128} height={128} class={imageClass} />
+                <span class="size-16 md:size-24">
+                  <Image src={item.image} alt="" width={128} height={128} class={imageClass} />
+                </span>
+                <span class="text-secondary mt-2 text-xs whitespace-nowrap md:text-sm">{item.name}</span>
               </a>
             ) : (
-              <Image src={item.image} alt={item.name} title={item.name} width={128} height={128} class={imageClass} />
+              <span class="logo-hover flex flex-col items-center">
+                <span class="size-16 md:size-24">
+                  <Image src={item.image} alt="" width={128} height={128} class={imageClass} />
+                </span>
+                <span class="text-secondary mt-2 text-xs whitespace-nowrap md:text-sm">{item.name}</span>
+              </span>
             )}
           </li>
         )),
