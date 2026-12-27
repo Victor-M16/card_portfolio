@@ -1,7 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import Section from "@/components/Section.astro";
-import { interests } from "@/data/credentials";
+import { researchInterests } from "@/data/credentials";
 import { services } from "@/data/services";
 ---
 
@@ -18,15 +18,6 @@ import { services } from "@/data/services";
     engineer. You're igniting possibility. Let's redefine what's possible, together.
   </p>
 
-  <div class="mt-6 flex flex-wrap items-center gap-3" data-reveal data-reveal-delay="200">
-    <span class="text-white-100 text-sm font-medium">Currently exploring:</span>
-    <ul class="flex list-none flex-wrap gap-2" aria-label="Areas of interest">
-      {interests.map((interest) => (
-        <li class="bg-tertiary text-gold rounded-full px-3 py-1 text-sm">{interest}</li>
-      ))}
-    </ul>
-  </div>
-
   <ul class="mt-12 flex list-none flex-wrap gap-10">
     {services.map((service, index) => (
       <li class="w-full xs:w-[250px]" data-reveal="left" data-reveal-delay={index * 150}>
@@ -39,4 +30,21 @@ import { services } from "@/data/services";
       </li>
     ))}
   </ul>
+
+  <div class="mt-16" data-reveal>
+    <h3 class="text-2xl font-bold text-fg">Research interests</h3>
+    <ul class="mt-6 grid list-none gap-6 sm:grid-cols-2">
+      {researchInterests.map((interest) => (
+        <li class="border-gold border-l-2 pl-4">
+          <p class="font-semibold text-fg">{interest.title}</p>
+          <p class="text-secondary mt-1 text-sm">{interest.summary}</p>
+          {interest.post && (
+            <a href={interest.post.href} class="text-gold mt-2 inline-block text-sm font-medium hover:underline">
+              Read: {interest.post.label} →
+            </a>
+          )}
+        </li>
+      ))}
+    </ul>
+  </div>
 </Section>
