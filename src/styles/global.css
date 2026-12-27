@@ -125,6 +125,23 @@
   transform: none;
 }
 
+/* Logos sit in greyscale and turn to colour on hover, but only on devices that
+   can hover. Touch screens have no hover, so they always show full colour. */
+.logo-mono {
+  transition: filter 0.3s ease-in-out;
+}
+
+@media (hover: hover) {
+  .logo-mono {
+    filter: grayscale(1);
+  }
+
+  .logo-hover:hover .logo-mono,
+  .logo-hover:focus-visible .logo-mono {
+    filter: none;
+  }
+}
+
 /* Infinite logo marquee: the track holds the list twice and slides by half. */
 @keyframes marquee {
   to {
