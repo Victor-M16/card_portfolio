@@ -85,9 +85,7 @@ export const certifications: Certification[] = [
   { name: "Finance & Quantitative Modeling for Analysts", issuer: "University of Pennsylvania", date: "Jan 2026" },
   { name: "Data Privacy & Protection Standards", issuer: "Dr. Pawel Mielniczek", date: "Dec 2025" },
   { name: "Script Programming Tutor", issuer: "ElevatEd", date: "Nov 2025" },
-  // TODO: add the completion date (date: "...").
   { name: "Data Science: Python and SQL", issuer: "IBM" },
-  // TODO: add the completion date (date: "...").
   { name: "Programming with JavaScript", issuer: "Meta" },
 ];
 

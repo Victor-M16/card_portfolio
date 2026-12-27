@@ -2,6 +2,14 @@
 import { Image } from "astro:assets";
 import Section from "@/components/Section.astro";
 import { experiences } from "@/data/experiences";
+
+/** "Feb 2025 – Aug 2025" and "Mar 2026 – Present" across roles → "Feb 2025 – Present". */
+function span(dates: string[]): string {
+  const parts = dates.map((d) => d.split(" – "));
+  const start = parts.at(-1)?.[0] ?? "";
+  const end = parts[0]?.[1] ?? parts[0]?.[0] ?? "";
+  return start === end || !end ? start : `${start} – ${end}`;
+}
 ---
 
 <Section id="companies" aria-labelledby="companies-heading">
@@ -9,18 +17,28 @@ import { experiences } from "@/data/experiences";
   <h2 id="companies-heading" class="section-head text-center">
     Experience
   </h2>
-  <!-- A static row: each organisation's logo appears once. -->
-  <ul class="mt-8 flex list-none flex-wrap items-center justify-center gap-8">
+  <p class="text-secondary mx-auto mt-4 max-w-2xl text-center">
+    The organisations, teams and competitions I have worked with since 2023. Details for each are in the timeline below.
+  </p>
+  <ul class="mt-10 grid list-none grid-cols-2 gap-8 sm:grid-cols-3 lg:grid-cols-6">
     {experiences.map((e) => (
-      <li class="size-20 md:size-28">
-        <a href={e.website} target="_blank" rel="noopener noreferrer" title={e.company}>
+      <li>
+        <a
+          href={e.website}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group flex flex-col items-center text-center"
+        >
           <Image
             src={e.logo}
-            alt={e.company}
+            alt=""
             width={128}
             height={128}
-            class="size-full object-contain grayscale transition duration-300 hover:grayscale-0"
+            class="size-20 object-contain grayscale transition duration-300 group-hover:grayscale-0 md:size-24"
           />
+          <span class="mt-3 text-sm font-semibold text-fg">{e.shortName}</span>
+          <span class="text-secondary text-xs">{e.roles[0]?.title.split(" – ")[0]}</span>
+          <span class="text-secondary text-xs">{span(e.roles.map((r) => r.date))}</span>
         </a>
       </li>
     ))}

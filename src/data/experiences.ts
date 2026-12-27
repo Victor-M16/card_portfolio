@@ -14,6 +14,8 @@ export interface Role {
 
 export interface Experience {
   company: string;
+  /** Short name shown under the logo in the "Great people" row. */
+  shortName: string;
   logo: ImageMetadata;
   logoBg: string;
   website: string;
@@ -25,6 +27,7 @@ export interface Experience {
 export const experiences: Experience[] = [
   {
     company: "FMBcapital Holdings Plc / First Capital Bank Malawi",
+    shortName: "First Capital Bank",
     logo: fcb,
     logoBg: "#ffffff",
     website: "https://www.firstcapitalbank.co.mw/",
@@ -66,6 +69,7 @@ export const experiences: Experience[] = [
   },
   {
     company: "Lemonade Systems",
+    shortName: "Lemonade Systems",
     logo: lemonade,
     logoBg: "#000000",
     website: "https://lemonade-systems.netlify.app/",
@@ -84,6 +88,7 @@ export const experiences: Experience[] = [
   },
   {
     company: "MUBAS Final Year Project – Smart Pharmacist System",
+    shortName: "MUBAS",
     logo: mubas,
     logoBg: "#ffffff",
     website: "https://www.mubas.ac.mw/",
@@ -101,6 +106,7 @@ export const experiences: Experience[] = [
   },
   {
     company: "Team Sixth Sense – SIPS",
+    shortName: "NxtGen Labs",
     logo: nextgen,
     logoBg: "#ffffff",
     website: "https://nxtgenlabs.mw/",
@@ -119,6 +125,7 @@ export const experiences: Experience[] = [
   },
   {
     company: "Electricity Supply Corporation of Malawi (ESCOM)",
+    shortName: "ESCOM",
     logo: escom,
     logoBg: "#ffffff",
     website: "https://www.escom.mw/",
@@ -137,6 +144,7 @@ export const experiences: Experience[] = [
   },
   {
     company: "Rydberg Starck Limited",
+    shortName: "Rydberg Starck",
     logo: rydberg,
     logoBg: "#ffffff",
     website: "https://rydbergstarck.com/",
